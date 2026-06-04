@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.22.1)
 project("hello-jni" LANGUAGES CXX)
-
 include(AppLibrary)
 find_package(base CONFIG REQUIRED)
 
@@ -18,12 +17,11 @@ set(OBFUSCATED_OBJ
 
 add_custom_command(
     OUTPUT ${OBFUSCATED_OBJ}
-
     COMMAND ${CMAKE_CXX_COMPILER}
         --target=aarch64-none-linux-android21
         --sysroot=${CMAKE_SYSROOT}
--isystem
-/Users/abdullahqureshi/Desktop/android-obfuscation-demo/ndk-samples/base/src/main/cpp/include
+        -isystem
+        /Users/abdullahqureshi/Desktop/android-obfuscation-demo/ndk-samples/base/src/main/cpp/include
         -DANDROID
         -fPIC
         -S
@@ -31,7 +29,6 @@ add_custom_command(
         ${CMAKE_CURRENT_SOURCE_DIR}/hello-jni.cpp
         -o
         ${CMAKE_CURRENT_BINARY_DIR}/hello-jni.ll
-
     COMMAND ${LLVM_OPT}
         -load-pass-plugin
         ${PASS_PLUGIN}
@@ -40,7 +37,6 @@ add_custom_command(
         ${CMAKE_CURRENT_BINARY_DIR}/hello-jni.ll
         -o
         ${CMAKE_CURRENT_BINARY_DIR}/hello-jni-obfuscated.ll
-
     COMMAND ${CMAKE_CXX_COMPILER}
         --target=aarch64-none-linux-android21
         --sysroot=${CMAKE_SYSROOT}
@@ -48,12 +44,11 @@ add_custom_command(
         ${CMAKE_CURRENT_BINARY_DIR}/hello-jni-obfuscated.ll
         -o
         ${OBFUSCATED_OBJ}
-
     DEPENDS
         hello-jni.cpp
 )
 
-add_library(hello-jni SHARED
+add_app_library(hello-jni SHARED
     decode.cpp
     ${OBFUSCATED_OBJ}
 )
