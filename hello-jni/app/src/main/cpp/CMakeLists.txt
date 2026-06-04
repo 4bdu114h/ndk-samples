@@ -6,6 +6,7 @@ find_package(base CONFIG REQUIRED)
 
 add_app_library(hello-jni SHARED
     hello-jni.cpp
+    decode.cpp
 )
 
 target_link_libraries(hello-jni
