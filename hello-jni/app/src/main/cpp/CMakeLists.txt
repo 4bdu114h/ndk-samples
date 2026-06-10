@@ -4,11 +4,11 @@ include(AppLibrary)
 find_package(base CONFIG REQUIRED)
 
 set(PASS_PLUGIN
-    "/Users/abdullahqureshi/Desktop/llvm-string-obfuscation-pass/pass/build/StringObfuscationPass.so"
+    "/Users/abdullahqureshi/Desktop/llvm-string-obfuscation-pass/pass/build19/StringObfuscationPass.so"
 )
 
 set(LLVM_OPT
-    "/opt/homebrew/opt/llvm@18/bin/opt"
+    "/opt/homebrew/opt/llvm@19/bin/opt"
 )
 
 set(OBFUSCATED_OBJ
